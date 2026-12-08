@@ -1,192 +1,63 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100621">
-  <title>Férias: modo aura ativado</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap');
-
-    :root {
-      color-scheme: dark;
-      font-family: 'Space Grotesk', system-ui, sans-serif;
-      color: #fff;
-      background: #100621;
-      --pink: #ff3bd4;
-      --cyan: #45f7ff;
-      --lime: #d7ff43;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      padding: 24px;
-      background:
-        linear-gradient(rgb(16 6 33 / 48%), rgb(16 6 33 / 76%)),
-        url('./ttts.png') center center / cover fixed no-repeat,
-        #100621;
-    }
-
-    body::before {
-      position: fixed;
-      inset: -50%;
-      z-index: -1;
-      content: '';
-      background: repeating-conic-gradient(from 0deg, transparent 0deg 8deg, rgb(255 59 212 / 12%) 9deg 9.5deg, transparent 10deg 18deg);
-      animation: spin 80s linear infinite;
-    }
-
-    .sparkles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
-    .sparkles i {
-      position: absolute;
-      left: var(--x);
-      bottom: -30px;
-      width: var(--size);
-      height: var(--size);
-      border-radius: 50%;
-      background: var(--color);
-      box-shadow: 0 0 14px var(--color);
-      animation: float var(--speed) linear infinite;
-      animation-delay: var(--delay);
-    }
-
-    main {
-      width: min(100%, 790px);
-      position: relative;
-      padding: clamp(26px, 6vw, 58px);
-      text-align: center;
-      border: 1px solid rgb(255 255 255 / 22%);
-      border-radius: 30px;
-      background: linear-gradient(145deg, rgb(35 15 62 / 82%), rgb(12 17 42 / 88%));
-      box-shadow: 0 0 30px rgb(255 59 212 / 24%), 0 0 90px rgb(69 247 255 / 12%), inset 0 0 35px rgb(255 255 255 / 3%);
-      backdrop-filter: blur(10px);
-      animation: enter 850ms cubic-bezier(.2, .8, .2, 1) both;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border: 1px solid rgb(215 255 67 / 55%);
-      border-radius: 99px;
-      color: var(--lime);
-      background: rgb(215 255 67 / 9%);
-      font: 700 .76rem 'Space Mono', monospace;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    .badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px var(--lime); animation: blink 1s steps(2) infinite; }
-    .hero { margin: 20px 0 5px; font-size: clamp(3.2rem, 11vw, 7rem); line-height: .95; filter: drop-shadow(0 0 20px rgb(255 59 212 / 40%)); animation: bob 3s ease-in-out infinite; }
-    h1 { margin: 0; font-size: clamp(2.4rem, 8vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -.07em; }
-    h1 span { color: var(--pink); text-shadow: 3px 3px 0 #5c26a4, 0 0 28px rgb(255 59 212 / 55%); }
-    .subtitle { margin: 14px 0 0; color: #e2dcef; font-size: clamp(.95rem, 3vw, 1.15rem); }
-    .date { display: inline-block; margin: 18px 0 0; color: var(--cyan); font: 700 clamp(.85rem, 2.8vw, 1.05rem) 'Space Mono', monospace; text-shadow: 0 0 15px rgb(69 247 255 / 65%); }
-
-    .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 2vw, 16px); margin: 36px 0 22px; }
-    .unit {
-      position: relative;
-      padding: clamp(16px, 3.5vw, 25px) 8px 18px;
-      overflow: hidden;
-      border: 1px solid rgb(255 255 255 / 13%);
-      border-radius: 18px;
-      background: linear-gradient(160deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 3%));
-      transition: transform 180ms ease, border-color 180ms ease;
-    }
-    .unit:hover { transform: translateY(-5px) rotate(-1deg); border-color: var(--cyan); }
-    .value { display: block; color: #fff; font: 700 clamp(2rem, 8vw, 4.1rem)/1 'Space Mono', monospace; font-variant-numeric: tabular-nums; text-shadow: 0 0 22px rgb(69 247 255 / 35%); }
-    .label { display: block; margin-top: 10px; color: #aaa4c5; font-size: clamp(.68rem, 2vw, .88rem); letter-spacing: .1em; text-transform: uppercase; }
-    #message { min-height: 1.5em; margin: 0; color: var(--lime); font-weight: 700; }
-    .marquee { margin-top: 27px; padding-top: 17px; overflow: hidden; border-top: 1px solid rgb(255 255 255 / 12%); color: #aaa4c5; font: 700 .72rem 'Space Mono', monospace; letter-spacing: .06em; white-space: nowrap; }
-    .marquee span { display: inline-block; animation: marquee 18s linear infinite; }
-    .footer-note { margin: 13px 0 0; color: #77718d; font-size: .75rem; }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes float { to { transform: translateY(-110vh) scale(0); opacity: 0; } }
-    @keyframes bob { 50% { transform: translateY(-8px) rotate(2deg); } }
-    @keyframes blink { to { opacity: .35; } }
-    @keyframes enter { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-
-    @media (max-width: 470px) {
-      body { overflow: auto; background-position: center, center, center; }
-      .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
-      main { padding: 28px 20px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff4500"><title>FÉRIAS // OVERLOAD</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Russo+One&display=swap');
+:root{--cyan:#58faff;--pink:#ff38b7;--orange:#ffb000;--lime:#dfff00}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;color:#fff;font-family:'Russo One',system-ui;overflow:hidden;display:grid;place-items:center;background:#120000}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:linear-gradient(90deg,#120000aa,#12000055,#120000aa),url('./ttts.png') center/cover no-repeat fixed;filter:saturate(1.35) contrast(1.12);transform:scale(1.03);animation:bgzoom 18s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 4px);mix-blend-mode:overlay;animation:scan .12s linear infinite}
+#noise{position:fixed;inset:-20%;z-index:-2;opacity:.12;pointer-events:none;background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,#ff8a00 0 1px,transparent 2px);background-size:29px 31px,37px 43px;animation:noise .18s steps(2) infinite}
+#flash{position:fixed;inset:0;z-index:-1;background:#fff;opacity:0;pointer-events:none}.flash{animation:flash .24s ease-out}
+#energy{position:fixed;inset:0;pointer-events:none;z-index:-1;filter:blur(.2px)}.orb{position:absolute;border-radius:50%;width:var(--s);height:var(--s);left:var(--x);top:105vh;background:var(--c);box-shadow:0 0 12px var(--c),0 0 35px var(--c);animation:rise var(--t) linear infinite;animation-delay:var(--d)}
+main{width:min(890px,calc(100% - 28px));position:relative;text-align:center;padding:clamp(22px,4.5vw,46px);border:3px solid #fff;clip-path:polygon(3% 0,97% 0,100% 8%,100% 92%,97% 100%,3% 100%,0 92%,0 8%);background:linear-gradient(135deg,#321400cc,#090019d9 55%,#00313aaa);box-shadow:0 0 20px #ffb000,0 0 70px #ff3b0055,inset 0 0 45px #ff8a0022;backdrop-filter:blur(7px);animation:cardin .8s cubic-bezier(.2,1.6,.3,1),cardglitch 7s steps(1) infinite;transform-style:preserve-3d}
+main:before,main:after{content:"";position:absolute;width:84px;height:84px;border-style:solid;border-color:var(--orange);filter:drop-shadow(0 0 10px var(--orange)}main:before{left:-8px;top:-8px;border-width:5px 0 0 5px}main:after{right:-8px;bottom:-8px;border-width:0 5px 5px 0}
+.badge{display:inline-block;padding:8px 16px;border:2px solid var(--lime);color:var(--lime);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 12px #dfff00, inset 0 0 12px #dfff0044;animation:blink 1s steps(2) infinite}
+.hero{font-size:clamp(3rem,10vw,7.2rem);height:.95em;margin:14px 0 4px;filter:drop-shadow(8px 8px 0 #741800) drop-shadow(-5px -3px 0 #ff38b7) drop-shadow(0 0 18px #ffb000);animation:floaty 2.2s ease-in-out infinite}
+h1{margin:6px 0 0;font-family:'Black Ops One',impact;font-size:clamp(2.1rem,7vw,5.2rem);line-height:.92;text-transform:uppercase;letter-spacing:.02em;text-shadow:4px 4px 0 #7b002f,-4px -2px 0 #004a57,0 0 24px #ff38b7;animation:glitch 2.8s steps(1) infinite}h1 span{color:var(--orange);-webkit-text-stroke:1px #fff}
+.subtitle{margin:12px 0 4px;color:#ffe6a6;font-family:monospace;font-size:clamp(.8rem,2.5vw,1.1rem);text-shadow:0 0 8px #ffb000}
+.date{display:inline-block;margin:12px 0 0;color:var(--cyan);font-family:monospace;font-size:clamp(.78rem,2.3vw,1.05rem);letter-spacing:.08em;text-shadow:0 0 12px var(--cyan)}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0 20px}.unit{position:relative;overflow:hidden;padding:20px 6px 16px;border:2px solid #ffffff70;background:linear-gradient(160deg,#ffb00030,#17002e90);box-shadow:inset 0 0 25px #ff38b733,0 8px 0 #330014;transform:skew(-3deg);transition:.15s}.unit:hover{transform:skew(-3deg) translateY(-8px) scale(1.04);border-color:var(--cyan);box-shadow:0 0 25px var(--cyan),0 10px 0 #330014}.unit:after{content:"";position:absolute;inset:-100%;background:linear-gradient(110deg,transparent 40%,#ffffff55 50%,transparent 60%);animation:sheen 3s linear infinite}.value{display:block;font-family:'Black Ops One',monospace;font-size:clamp(2rem,7vw,4.7rem);line-height:1;color:#fff;text-shadow:4px 4px 0 #9f0057,-3px -2px 0 #00616b,0 0 18px #fff;font-variant-numeric:tabular-nums}.label{display:block;margin-top:9px;font-family:monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:#fff0a5}.pulse{animation:numberpulse .55s cubic-bezier(.2,2,.4,.2)}
+#message{min-height:1.5em;margin:0;color:var(--lime);font-size:clamp(.82rem,2.4vw,1.05rem);text-shadow:0 0 12px var(--lime)}
+.marquee{margin-top:20px;padding:12px 0 4px;border-top:2px solid #ffffff33;overflow:hidden}.marquee span{display:inline-block;color:#ffb000;font-family:'Black Ops One';font-size:.77rem;white-space:nowrap;text-shadow:0 0 8px #ff4d00;animation:marquee 10s linear infinite}
+button{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border:2px solid #fff;border-radius:50%;background:#ff3b00;color:#fff;font-size:1.45rem;box-shadow:0 0 20px #ff4d00;cursor:pointer;transition:.15s}button:hover{transform:rotate(12deg) scale(1.12);box-shadow:0 0 35px #ffb000}
+#cursorGlow{position:fixed;width:180px;height:180px;border-radius:50%;pointer-events:none;z-index:19;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffb00055 0,#ff38b722 25%,transparent 65%);mix-blend-mode:screen}
+@keyframes bgzoom{to{transform:scale(1.10) translate(1%,-.8%)}}@keyframes noise{25%{transform:translate(2%,-3%)}50%{transform:translate(-4%,2%)}75%{transform:translate(3%,4%)}}@keyframes scan{to{transform:translateY(4px)}}@keyframes flash{20%{opacity:.8}100%{opacity:0}}@keyframes rise{to{transform:translateY(-115vh) rotate(720deg);opacity:0}}@keyframes cardin{from{opacity:0;transform:translateY(70px) scale(.7) rotateX(30deg)}to{opacity:1;transform:none}}@keyframes cardglitch{0%,92%,100%{filter:none}93%{filter:hue-rotate(40deg);transform:translate(5px,-2px)}94%{filter:invert(.2);transform:translate(-4px,2px)}}@keyframes blink{50%{opacity:.4}}@keyframes floaty{50%{transform:translateY(-10px) rotate(2deg)}}@keyframes glitch{0%,89%,100%{transform:none;text-shadow:4px 4px 0 #7b002f,-4px -2px 0 #004a57}90%{transform:skewX(-8deg);text-shadow:-9px 0 #ff38b7,9px 0 #58faff}92%{transform:translateX(5px);clip-path:inset(15% 0 35% 0)}}@keyframes sheen{to{transform:translateX(100%)}}@keyframes numberpulse{50%{transform:scale(1.16) rotate(-2deg);color:var(--lime);text-shadow:0 0 25px var(--lime)}}@keyframes marquee{to{transform:translateX(-50%)}}
+@media(max-width:470px){body{overflow:hidden}main{padding:22px 14px}.countdown{grid-template-columns:repeat(2,1fr);gap:8px}.unit{padding:13px 4px}.hero{font-size:3.6rem}.marquee{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
 </head>
 <body>
-  <div class="sparkles" aria-hidden="true">
-    <i style="--x:8%;--size:4px;--color:#ff3bd4;--speed:12s;--delay:-2s"></i>
-    <i style="--x:19%;--size:3px;--color:#45f7ff;--speed:16s;--delay:-8s"></i>
-    <i style="--x:34%;--size:5px;--color:#d7ff43;--speed:14s;--delay:-5s"></i>
-    <i style="--x:52%;--size:3px;--color:#ff3bd4;--speed:17s;--delay:-11s"></i>
-    <i style="--x:68%;--size:4px;--color:#45f7ff;--speed:13s;--delay:-4s"></i>
-    <i style="--x:82%;--size:5px;--color:#d7ff43;--speed:18s;--delay:-9s"></i>
-    <i style="--x:94%;--size:3px;--color:#ff3bd4;--speed:15s;--delay:-6s"></i>
-  </div>
-  <main>
-    <div class="badge">evento canônico se aproximando</div>
-    <div class="hero" aria-hidden="true">🪵🥁</div>
-    <h1>FÉRIAS <span>COM AURA</span></h1>
-    <p class="subtitle">O expediente tá em modo: <strong>desinstalando...</strong></p>
-    <p class="date">17.12.2026 // 17:00</p>
-
-    <section class="countdown" aria-label="Tempo restante" aria-live="off">
-      <div class="unit"><span class="value" id="days">0</span><span class="label">dias</span></div>
-      <div class="unit"><span class="value" id="hours">00</span><span class="label">horas</span></div>
-      <div class="unit"><span class="value" id="minutes">00</span><span class="label">minutos</span></div>
-      <div class="unit"><span class="value" id="seconds">00</span><span class="label">segundos</span></div>
-    </section>
-
-    <p id="message">Carregando aura... ☄️</p>
-    <div class="marquee" aria-hidden="true"><span>TUNG TUNG TUNG SAHUR 🥁 • FÉRIAS META • AURA INFINITA • SEM EXPEDIENTE, SÓ VIBE • TUNG TUNG TUNG SAHUR 🥁 • FÉRIAS META • AURA INFINITA • SEM EXPEDIENTE, SÓ VIBE • </span></div>
-    <p class="footer-note">feito com 100% de aura e 0% de reuniões</p>
-  </main>
-
-  <script>
-    const vacationDate = new Date(2026, 11, 17, 17, 0, 0);
-    const fields = {
-      days: document.getElementById("days"),
-      hours: document.getElementById("hours"),
-      minutes: document.getElementById("minutes"),
-      seconds: document.getElementById("seconds"),
-    };
-    const message = document.getElementById("message");
-    const twoDigits = (number) => String(number).padStart(2, "0");
-    let timer;
-
-    function updateCountdown() {
-      const remaining = vacationDate.getTime() - Date.now();
-      if (remaining <= 0) {
-        Object.values(fields).forEach((field) => { field.textContent = "00"; });
-        message.textContent = "FÉRIAS INICIADAS. AURA NO MÁXIMO! 🎉";
-        clearInterval(timer);
-        return;
-      }
-
-      const totalSeconds = Math.floor(remaining / 1000);
-      fields.days.textContent = Math.floor(totalSeconds / 86400);
-      fields.hours.textContent = twoDigits(Math.floor((totalSeconds % 86400) / 3600));
-      fields.minutes.textContent = twoDigits(Math.floor((totalSeconds % 3600) / 60));
-      fields.seconds.textContent = twoDigits(totalSeconds % 60);
-      message.textContent = totalSeconds < 86400
-        ? "ÚLTIMO EPISÓDIO DO EXPEDIENTE. LOCK IN! ⚡"
-        : "Farmando aura até o grande dia... 🌀";
-    }
-
-    updateCountdown();
-    timer = setInterval(updateCountdown, 1000);
-  </script>
+<div id="noise"></div><div id="energy"></div><div id="flash"></div><div id="cursorGlow"></div>
+<main id="card">
+<div class="badge">⚠ MAXIMUM AURA OVERLOAD ⚠</div>
+<div class="hero" aria-hidden="true">🪵🥁</div>
+<h1 data-text="FÉRIAS">FÉRIAS <span>COM AURA</span></h1>
+<p class="subtitle">EXPEDIENTE ENCONTRADO // PROCESSO: NÃO HÁ MAIS NADA</p>
+<p class="date">17.12.2026 // 17:00 // LOCAL TIME</p>
+<section class="countdown" aria-label="Tempo restante">
+<div class="unit"><span class="value" id="days">0</span><span class="label">dias</span></div>
+<div class="unit"><span class="value" id="hours">00</span><span class="label">horas</span></div>
+<div class="unit"><span class="value" id="minutes">00</span><span class="label">minutos</span></div>
+<div class="unit"><span class="value" id="seconds">00</span><span class="label">segundos</span></div>
+</section>
+<p id="message">SISTEMA DE AURA: CALIBRANDO...</p>
+<div class="marquee" aria-hidden="true"><span> TUNG TUNG TUNG SAHUR 🥁 // FÉRIAS ULTRA // ZERO REUNIÕES // AURA +9999 // LOCK IN // TUNG TUNG TUNG SAHUR 🥁 // FÉRIAS ULTRA // ZERO REUNIÕES // AURA +9999 // LOCK IN // </span></div>
+</main>
+<button id="sound" aria-label="Ativar efeito sonoro">🥁</button>
+<script>
+const target=new Date(2026,11,17,17,0,0),ids=['days','hours','minutes','seconds'].map(id=>document.getElementById(id)),message=document.getElementById('message'),flash=document.getElementById('flash'),card=document.getElementById('card'),glow=document.getElementById('cursorGlow');
+const pad=n=>String(n).padStart(2,'0');
+function update(){const r=target-Date.now();if(r<=0){ids.forEach(x=>x.textContent='00');message.textContent='FÉRIAS ATIVADAS // AURA: INFINITA 🔥';document.getElementById('flash').classList.add('flash');return}const s=Math.floor(r/1000),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];ids.forEach((el,i)=>{const text=i?pad(v[i]):v[i];if(el.textContent!==String(text)){el.textContent=text;el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')}});message.textContent=s<86400?'ÚLTIMO EPISÓDIO // LOCK IN ABSOLUTO ⚡':'BOMBANDO AURA PARA AS FÉRIAS 🌀'}
+update();setInterval(update,1000);
+const energy=document.getElementById('energy');for(let i=0;i<28;i++){const o=document.createElement('i');o.className='orb';o.style.setProperty('--x',Math.random()*100+'%');o.style.setProperty('--s',(Math.random()*7+2)+'px');o.style.setProperty('--t',(Math.random()*8+6)+'s');o.style.setProperty('--d',-Math.random()*14+'s');o.style.setProperty('--c',['#ffb000','#ff38b7','#58faff','#dfff00'][i%4]);energy.appendChild(o)}
+let audioOn=false,ctx=null;document.getElementById('sound').onclick=()=>{audioOn=!audioOn;ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();document.getElementById('sound').textContent=audioOn?'🔊':'🥁';if(audioOn)tung()};
+function tung(){if(!audioOn)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(110,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(45,ctx.currentTime+.12);g.gain.setValueAtTime(.22,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.19);if(audioOn)setTimeout(tung,950)}
+window.addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';const x=(e.clientX/innerWidth-.5)*8,y=(e.clientY/innerHeight-.5)*-8;card.style.transform=`perspective(900px) rotateY(${x}deg) rotateX(${y}deg)`});
+window.addEventListener('pointerleave',()=>card.style.transform='none');
+setInterval(()=>{if(Math.random()<.18){flash.classList.remove('flash');void flash.offsetWidth;flash.classList.add('flash')}},1100);
+</script>
 </body>
 </html>
