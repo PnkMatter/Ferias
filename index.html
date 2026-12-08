@@ -19,6 +19,7 @@
     }
 
     * { box-sizing: border-box; }
+
     body {
       min-height: 100vh;
       margin: 0;
@@ -27,8 +28,9 @@
       overflow: hidden;
       padding: 24px;
       background:
-        radial-gradient(ellipse at 50% 45%, rgb(118 31 182 / 35%), transparent 52%),
-        linear-gradient(135deg, #100621, #170a32 50%, #071a2a);
+        linear-gradient(rgb(16 6 33 / 48%), rgb(16 6 33 / 76%)),
+        url('./ttts.png') center center / cover fixed no-repeat,
+        #100621;
     }
 
     body::before {
@@ -61,9 +63,9 @@
       text-align: center;
       border: 1px solid rgb(255 255 255 / 22%);
       border-radius: 30px;
-      background: linear-gradient(145deg, rgb(35 15 62 / 92%), rgb(12 17 42 / 92%));
+      background: linear-gradient(145deg, rgb(35 15 62 / 82%), rgb(12 17 42 / 88%));
       box-shadow: 0 0 30px rgb(255 59 212 / 24%), 0 0 90px rgb(69 247 255 / 12%), inset 0 0 35px rgb(255 255 255 / 3%);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(10px);
       animation: enter 850ms cubic-bezier(.2, .8, .2, 1) both;
     }
 
@@ -84,7 +86,7 @@
     .hero { margin: 20px 0 5px; font-size: clamp(3.2rem, 11vw, 7rem); line-height: .95; filter: drop-shadow(0 0 20px rgb(255 59 212 / 40%)); animation: bob 3s ease-in-out infinite; }
     h1 { margin: 0; font-size: clamp(2.4rem, 8vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -.07em; }
     h1 span { color: var(--pink); text-shadow: 3px 3px 0 #5c26a4, 0 0 28px rgb(255 59 212 / 55%); }
-    .subtitle { margin: 14px 0 0; color: #c9c4df; font-size: clamp(.95rem, 3vw, 1.15rem); }
+    .subtitle { margin: 14px 0 0; color: #e2dcef; font-size: clamp(.95rem, 3vw, 1.15rem); }
     .date { display: inline-block; margin: 18px 0 0; color: var(--cyan); font: 700 clamp(.85rem, 2.8vw, 1.05rem) 'Space Mono', monospace; text-shadow: 0 0 15px rgb(69 247 255 / 65%); }
 
     .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 2vw, 16px); margin: 36px 0 22px; }
@@ -113,13 +115,13 @@
     @keyframes marquee { to { transform: translateX(-50%); } }
 
     @media (max-width: 470px) {
-      body { overflow: auto; }
+      body { overflow: auto; background-position: center, center, center; }
       .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
       main { padding: 28px 20px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
   </style>
 </head>
@@ -153,7 +155,6 @@
   </main>
 
   <script>
-    // O horário é interpretado no fuso local do dispositivo que abrir esta página.
     const vacationDate = new Date(2026, 11, 17, 17, 0, 0);
     const fields = {
       days: document.getElementById("days"),
